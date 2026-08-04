@@ -40,10 +40,6 @@ Il explore les différents types de cast (`static_cast`, `dynamic_cast`, `reinte
 
 ## 🖼️ Note du projet
 
-<p align="center">
-  <img width="198" height="168" alt="image" src="YOUR_GRADE_IMAGE_HERE" />
-</p>
-
 ---
 
 ## 🫐 Auteur
@@ -95,10 +91,6 @@ It explores the different casting operators (`static_cast`, `dynamic_cast`, `rei
 ---
 
 ## 🖼️ Project Grade
-
-<p align="center">
-  <img width="198" height="168" alt="image" src="YOUR_GRADE_IMAGE_HERE" />
-</p>
 
 ---
 
