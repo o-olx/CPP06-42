@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:11:43 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 16:18:43 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:25:57 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,5 @@ class ScalarConverter
     private:
     
     public:
-    ScalarConverter();
-    ScalarConverter(const ScalarConverter &s);
-    ScalarConverter& operator=(const ScalarConverter &s);
-    ~ScalarConverter();
+    static void convert(std::string input);
 };
-
-std::ostream &operator<<(std::ostream &out, const ScalarConverter &s);
