@@ -6,68 +6,74 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:11:40 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/22 14:35:37 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/22 16:51:39 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ScalarConverter.hpp"
-#include <stdlib.h>
-#include <iomanip>
-#include <string>
-#include <cstdlib>
-#include <limits>
-#include <cmath>
 
-void charHandle(int nbr)
-{
-    if (nbr < 0 || nbr > 127)
-        std::cout << "char: impossible\n";
-    else if (nbr < 32 || nbr == 127)
-        std::cout << "char: Non displayable\n";
+void fromSpecial(std::string input)
+{    
+    std::cout << "char: impossible\n";
+    std::cout << "int: impossible\n";
+    if (input == "nan" || input == "nanf")
+    {
+        std::cout << "float: " << std::numeric_limits<float>::quiet_NaN() << "f\n";
+        std::cout << "double: " << std::numeric_limits<double>::quiet_NaN() << "\n";
+    }
     else
-        std::cout << "char: '" << static_cast<char>(nbr) << "'\n";
+    {
+        std::cout << "float: " << ((input == "+inf" || input == "+inff") ? std::numeric_limits<float>::infinity() : -std::numeric_limits<float>::infinity()) << "f\n";
+        std::cout << "double: " << ((input == "+inf" || input == "+inff") ? std::numeric_limits<double>::infinity() : -std::numeric_limits<double>::infinity()) << "\n";
+    }
 }
 
 void fromInt(std::string input)
 {
     std::cout << "JAPPELLE INT\n";
-    int nbr = atoi(input.c_str());
+    if (isInfNan(input))
+        return ;
+    double nbr = atof(input.c_str());
     charHandle(nbr);
-    std::cout << "int: " << nbr << "\n";
+    if (inRange(nbr))
+        std::cout << "int: " << static_cast<int>(nbr) << "\n";
     std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(nbr) << "f\n";
     std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(nbr) << "\n";
 }
 
-//static_cast<int>(round(floatValue1))
-
 void fromFloat(std::string input)
 {
     std::cout << "JAPPELLE FLOAT\n";
-
+    if (isInfNan(input))
+        return;
     float nbr = atof(input.c_str());
     int intNbr = static_cast<int>(round(nbr));
     charHandle(intNbr);
-    std::cout << "int: " << intNbr << "\n";
+    if (inRange(nbr))
+        std::cout << "int: " << intNbr << "\n";
     std::cout << "float: " << std::fixed << std::setprecision(std::numeric_limits<float>::digits10) << nbr << "f\n";
     std::cout << "double: " << std::fixed << std::setprecision(std::numeric_limits<double>::digits10) << static_cast<double>(nbr) << "\n";
 }
+
 void fromDouble(std::string input)
 {
     std::cout << "JAPPELLE DOUBLE\n";
-
-    double nbre = atof(input.c_str());
-    std::cout << "THIS IS DOUBLE : [" << nbre << "].\n";
-
-    int nbr = atoi(input.c_str());
-    charHandle(nbr);
-    std::cout << "int: " << static_cast<int>(nbre) << "\n";
-    std::cout << "float: " << std::fixed << std::setprecision(std::numeric_limits<float>::digits10) << static_cast<float>(nbre) << "f\n";
-    std::cout << "double: " << std::fixed << std::setprecision(std::numeric_limits<double>::digits10) << nbre << "\n";
+    if (isInfNan(input))
+        return;
+    double nbr = atof(input.c_str());
+    int intNbr = static_cast<int>(round(nbr));
+    charHandle(intNbr);
+    if (inRange(nbr))
+        std::cout << "int: " << intNbr << "\n";
+    std::cout << "float: " << std::fixed << std::setprecision(std::numeric_limits<float>::digits10) << static_cast<float>(nbr) << "f\n";
+    std::cout << "double: " << std::fixed << std::setprecision(std::numeric_limits<double>::digits10) << nbr << "\n";
 }
 
 void fromChar(std::string input)
 {
     std::cout << "JAPPELLE CHAR\n";
+    if (isInfNan(input))
+        return;
     char c = input[0];
     std::cout << "char: '" << c << "'\n";
     std::cout << "int: " << static_cast<int>(c) << "\n";
@@ -75,36 +81,18 @@ void fromChar(std::string input)
     std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(c) << "\n";
 }
 
-bool countChar(std::string input, char c)
-{
-    int count = 0;
-    for (int i = 0; input[i]; i++)
-        if (input[i] == c)
-            count++;
-    if (count != 1)
-        return (false);
-    return (true);
-}
-
-bool parsing(std::string input, std::string type)
-{
-    char first = input[0];
-    char end = input[input.length() - 1];
-    if (type == "double" && (!countChar(input, '.') || first == '.' || end == '.'))
-        return ((std::cerr << "error: parsing error\n"), false);
-    if (type == "float" && (!countChar(input, '.') || !countChar(input, 'f') || end != 'f'))
-        return ((std::cerr << "error: parsing error\n"), false);
-    return (true);
-}
-
 std::string findType(std::string input)
 {
     size_t retour = 0;
-    if (input.length() == 1 && isascii(input[0]))
+    std::string pseudoLit[6] = {"-inf", "+inf", "nan", "-inff", "+inff", "nanf"};
+    for (int i = 0; i < 6; i++)
+        if (input == pseudoLit[i])
+            return ("special");
+    if (input.length() == 1 && isascii(input[0]) && !isdigit(input[0]))
         return ("char");
     for (int i = 0; input[i]; i++)
     {
-        if (!isdigit(input[i]) && input[i] != '.' && input[i] != 'f')
+        if (!isdigit(input[i]) && input[i] != '.' && input[i] != 'f' && input[i] != '-' && input[i] != '+')
             return ("unknown");
     }
     if (std::string::npos != (retour = input.find('f')))
@@ -123,9 +111,9 @@ void ScalarConverter::convert(std::string input)
     std::cout << "--- THIS IS DETECTED TYPE : ---\n> " << type << "\n";
     if (!parsing(input, type))
         return;
-    std::string types[4] = {"char", "int", "float", "double"};
-    void (*functions[4])(std::string) = {&fromChar, &fromInt, &fromFloat, &fromDouble};
-    for (int i = 0; i < 4; i++)
+    std::string types[5] = {"char", "int", "float", "double", "special"};
+    void (*functions[5])(std::string) = {&fromChar, &fromInt, &fromFloat, &fromDouble, &fromSpecial};
+    for (int i = 0; i < 5; i++)
         if (type == types[i])
             (*functions[i])(input);
 }

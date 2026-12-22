@@ -6,15 +6,15 @@
 #    By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/21 13:40:47 by ocviller          #+#    #+#              #
-#    Updated: 2026/12/21 16:21:07 by ocviller         ###   ########.fr        #
+#    Updated: 2026/12/22 16:52:44 by ocviller         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 CC = c++
 CFLAGS = -std=c++98 -Wall -Werror -Wextra
 NAME = convert
-SRC = main.cpp ScalarConverter.cpp
-OBJ = main.o ScalarConverter.o
+SRC = main.cpp ScalarConverter.cpp Utils.cpp
+OBJ = main.o ScalarConverter.o Utils.o
 OPTIONS = -o $(NAME)
 
 all: $(OBJ)
