@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 16:11:40 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/22 11:51:13 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/22 13:40:00 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,10 +15,20 @@
 #include <iomanip>
 #include <string>
 
+void charHandle(int nbr)
+{
+    if (nbr < 0 || nbr > 127)
+        std::cout << "char: impossible\n";
+    else if (nbr < 32 || nbr == 127)
+        std::cout << "char: Non displayable\n";
+    else
+        std::cout << "char: '" << static_cast<char>(nbr) << "'\n";
+}
+
 void fromInt(std::string input)
 {
     int nbr = atoi(input.c_str());
-    std::cout << "char: " << static_cast<char>(nbr) << "\n";
+    charHandle(nbr);
     std::cout << "int: " << nbr << "\n";
     std::cout << "float: " << std::fixed << std::setprecision(1) << static_cast<float>(nbr) << "f\n";
     std::cout << "double: " << std::fixed << std::setprecision(1) << static_cast<double>(nbr) << "\n";
